@@ -5,7 +5,7 @@ et créateur d'animations.
 
 > **Bêta.** Essayée sur une seule console. Projet indépendant, sans lien avec AYN. À utiliser à vos risques.
 
-[English](README.md)
+**[⬇ Télécharger l'APK](https://github.com/LSW6449/Thor-leds/releases)** · [English](README.md)
 
 | Effets | Créateur |
 |---|---|
@@ -29,7 +29,7 @@ Hors effets « Manette », aucun effet ne dépasse 3 éclats par seconde sur une
 
 ## Installation
 
-1. Téléchargez l'APK depuis la page **Releases**, sur la console.
+1. Téléchargez l'APK depuis la [page des Releases](https://github.com/LSW6449/Thor-leds/releases), sur la console.
 2. Ouvrez-le et autorisez l'installation si Android le demande.
 3. Lancez **Thor LEDs** et choisissez un effet.
 

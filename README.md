@@ -3,7 +3,7 @@
 Control every LED in the joystick rings of the **AYN Thor**: 115 effects, screen sync, controller-reactive lighting
 and an animation editor.
 
-[Français](README.fr.md)
+**[⬇ Download the APK](https://github.com/LSW6449/Thor-leds/releases)** · [Français](README.fr.md)
 
 > **Beta.** Tested on a single console. Independent project, not affiliated with AYN. Use at your own risk.
 
@@ -29,7 +29,7 @@ Outside the Controller family, no effect flashes an LED more than 3 times per se
 
 ## Install
 
-1. On the console, download the APK from the **Releases** page.
+1. On the console, download the APK from the [Releases page](https://github.com/LSW6449/Thor-leds/releases).
 2. Open it and allow the installation if Android asks.
 3. Start **Thor LEDs** and pick an effect.
 
