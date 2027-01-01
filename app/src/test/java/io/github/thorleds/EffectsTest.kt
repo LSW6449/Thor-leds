@@ -506,6 +506,18 @@ class EffectsTest {
         assertEquals(Creation.MAX_COUNT, m.result.creations.size); assertEquals(Looks.MAX, m.result.looks.size); assertEquals(16, m.skipped); assertTrue(m.result.starred.isEmpty())
     }
 
+    @Test fun ledColorsMatchTheScreen() {
+        // Teintes pures, gris et blanc : inchangés.
+        for (c in listOf(0, 0xFF0000, 0x008000, 0x0000FF, 0xFFFF00, 0xFFFFFF, 0x404040)) assertEquals(c, Effects.ledColor(c))
+        val gold = Effects.ledColor(0xFFD060)
+        assertEquals(0xFF, gold shr 16); assertTrue((gold shr 8 and 0xFF) in 155..170); assertTrue((gold and 0xFF) in 25..35)
+        assertTrue((Effects.ledColor(0x00C020) and 0xFF) < 6)
+        for (c in listOf(0xFFD060, 0x2BE0D8, 0x7A00FF, 0x030201)) {
+            val led = Effects.ledColor(c)
+            assertEquals(maxOf(c shr 16, c shr 8 and 0xFF, c and 0xFF), maxOf(led shr 16, led shr 8 and 0xFF, led and 0xFF))
+        }
+    }
+
     @Test fun paletteLoops() {
         val p = listOf(red, 0x00FF00, blue)
         assertEquals(red, Effects.sample(p, 1f))

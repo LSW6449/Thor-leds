@@ -20,8 +20,8 @@ android {
         applicationId = "io.github.thorleds"
         minSdk = 33 // le Thor est livré avec Android 13
         targetSdk = 35
-        versionCode = 18
-        versionName = "3.6"
+        versionCode = 19
+        versionName = "3.7"
     }
     signingConfigs {
         if (key != null) create("release") {

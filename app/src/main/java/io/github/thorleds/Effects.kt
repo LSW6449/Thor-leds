@@ -8,6 +8,7 @@ import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.hypot
+import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
@@ -1171,6 +1172,20 @@ object Effects {
         fun channel(v: Float) = ((v + m) * 255).roundToInt()
         return (channel(r) shl 16) or (channel(g) shl 8) or channel(b)
     }
+
+    /**
+     * Couleur à envoyer aux LED pour qu'elle ressemble à [color] vue sur un écran. Un écran affaiblit les
+     * petites valeurs (gamma), pas une LED : sans correction, l'or paraît blanc et le vert turquoise.
+     * La composante la plus forte ne change pas : la luminosité et les fondus restent les mêmes.
+     */
+    fun ledColor(color: Int): Int {
+        val channels = intArrayOf(color shr 16 and 0xFF, color shr 8 and 0xFF, color and 0xFF)
+        val max = channels.max()
+        if (max == 0) return 0
+        return channels.fold(0) { result, c -> (result shl 8) or (max * (c.toFloat() / max).pow(GAMMA)).roundToInt() }
+    }
+
+    private const val GAMMA = 2.2f
 
     /** Valeur attendue par le pilote AYN, qui colore tout l'anneau : « 1-R:V:B ». */
     fun driverValue(color: Int): String =

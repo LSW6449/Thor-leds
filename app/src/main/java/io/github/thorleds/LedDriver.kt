@@ -35,7 +35,9 @@ class LedDriver(private val context: Context) {
         return write(listOf(LEFT to "enable", RIGHT to "enable").map { (d, n) -> "$d/$n" to "1" })
     }
 
-    fun show(frame: Frame): Boolean {
+    /** [colors] : couleurs telles qu'à l'écran. */
+    fun show(colors: Frame): Boolean {
+        val frame = colors.map(Effects::ledColor)
         if (rings.connected) {
             if (frame == lastFrame && !wake) return true
             if (rings.show(frame, wake)) {
